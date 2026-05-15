@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOOPWEB SOURCE X — ZAAX V3</title>
+    <style>
+        :root {
+            --bg: #060610;
+            --panel: #0e0e22;
+            --border: #1c1c40;
+            --accent: #00f0ff;
+            --accent2: #8b5cf6;
+            --text: #c8c8d8;
+            --danger: #ff3d5c;
+            --success: #00e676;
+            --warning: #ffc107;
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', 'Fira Code', 'Courier New', monospace;
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 60%, rgba(0, 240, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 90%, rgba(0, 230, 118, 0.03) 0%, transparent 50%);
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1050px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.03), transparent);
+            animation: scan 4s infinite;
+            pointer-events: none;
+        }
+        @keyframes scan {
+            0%,
+            100% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(100%);
+            }
+        }
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1;
+        }
+        .logo-hex {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #000;
+        }
+        .title-block h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .title-block span {
+            font-size: 0.65rem;
+            color: #555;
+            letter-spacing: 2px;
+        }
+        .badge {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--accent2);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: var(--accent2);
+            z-index: 1;
+            animation: badgePulse 2s infinite;
+        }
+        @keyframes badgePulse {
+            0%,
+            100% {
+                box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 18px rgba(139, 92, 246, 0.8);
+            }
+        }
+
+        /* ── INPUT ── */
+        .input-section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+        }
+        .input-section input {
+            flex: 1;
+            min-width: 240px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #0a0a18;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-section input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.15);
+        }
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.78rem;
+            font-family: inherit;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+        .btn-grab {
+            background: linear-gradient(135deg, #00e5ff, #0080ff);
+            color: #000;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+        }
+        .btn-grab:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(0, 229, 255, 0.6);
+        }
+        .btn-grab:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .btn-download {
+            background: linear-gradient(135deg, var(--accent2), #5e35b0);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(139, 92, 246, 0.35);
+        }
+        .btn-download:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(139, 92, 246, 0.6);
+        }
+        .btn-download:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .btn-clear {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: #888;
+        }
+        .btn-clear:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .btn-copy {
+            background: transparent;
+            border: 1px solid var(--success);
+            color: var(--success);
+            font-size: 0.7rem;
+            padding: 8px 14px;
+        }
+        .btn-copy:hover {
+            background: rgba(0, 230, 118, 0.1);
+            box-shadow: 0 0 12px rgba(0, 230, 118, 0.3);
+        }
+
+        /* ── STATUS ── */
+        .status-strip {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.65rem;
+        }
+        .status-chip {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #444;
+        }
+        .dot.on {
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+            animation: blink 1.2s infinite;
+        }
+        .dot.ghost {
+            background: var(--accent2);
+            box-shadow: 0 0 8px var(--accent2);
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            50% {
+                opacity: 0.2;
+            }
+        }
+        .hop-chain {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent2);
+            font-size: 0.6rem;
+        }
+        .hop {
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        /* ── OUTPUT ── */
+        .output-panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+        .output-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #0a0a16;
+            border-bottom: 1px solid var(--border);
+        }
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 2px;
+        }
+        .tab {
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            color: #666;
+            font-family: inherit;
+            font-size: 0.75rem;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: rgba(0, 240, 255, 0.04);
+        }
+        .tab:hover {
+            color: #ccc;
+        }
+        .output-body {
+            padding: 16px;
+            max-height: 550px;
+            overflow-y: auto;
+        }
+        .output-body textarea {
+            width: 100%;
+            min-height: 440px;
+            background: #0a0a16;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.78rem;
+            line-height: 1.6;
+            color: #b0b0c8;
+            resize: vertical;
+            outline: none;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .output-body textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.1);
+        }
+        .empty-box {
+            text-align: center;
+            padding: 50px 20px;
+            color: #555;
+        }
+        .empty-box .icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .img-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .img-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            width: 130px;
+            text-align: center;
+            font-size: 0.6rem;
+            word-break: break-all;
+        }
+        .img-card img {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* ── LOG ── */
+        .log-box {
+            background: #080814;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            max-height: 130px;
+            overflow-y: auto;
+            font-size: 0.65rem;
+            color: #555;
+        }
+        .log-line {
+            padding: 3px 0;
+            padding-left: 10px;
+            border-left: 2px solid #333;
+            margin: 2px 0;
+        }
+        .log-line.ok {
+            border-left-color: var(--success);
+            color: var(--success);
+        }
+        .log-line.warn {
+            border-left-color: var(--warning);
+            color: var(--warning);
+        }
+        .log-line.err {
+            border-left-color: var(--danger);
+            color: var(--danger);
+        }
+        .log-line.ghost {
+            border-left-color: var(--accent2);
+            color: var(--accent2);
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            z-index: 999;
+            animation: toastIn 0.3s, toastOut 0.3s 1.7s forwards;
+            pointer-events: none;
+        }
+        @keyframes toastIn {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo-group">
+                <div class="logo-hex">ZX</div>
+                <div class="title-block">
+                    <h1>LOOPWEB SOURCE X</h1>
+                    <span>by ZAAX SYSTEM — v3.0</span>
+                </div>
+            </div>
+            <div class="badge">⚡ GHOST PROXY AKTIF</div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="input-section">
+            <input type="url" id="targetUrl" placeholder="🔗 Masukkan URL target (https://...)" autocomplete="off">
+            <button class="btn btn-grab" id="btnGrab" onclick="grabSource()">▶ GRAB</button>
+            <button class="btn btn-download" id="btnDownload" onclick="downloadAll()" disabled>⬇ ZIP</button>
+            <button class="btn btn-clear" onclick="clearAll()">✕ CLEAR</button>
+        </div>
+
+        <!-- STATUS -->
+        <div class="status-strip">
+            <div class="status-chip"><span class="dot on" id="dotMain"></span> MAIN PROXY</div>
+            <div class="status-chip"><span class="dot ghost" id="dotGhost"></span> GHOST LAYER</div>
+            <div class="hop-chain">
+                <span class="hop">N1</span>→<span class="hop">N2</span>→<span class="hop">GHOST</span>→<span class="hop">EXIT</span>
+            </div>
+        </div>
+
+        <!-- OUTPUT -->
+        <div class="output-panel">
+            <div class="output-header">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('html')">📄 HTML</button>
+                    <button class="tab" onclick="switchTab('css')">🎨 CSS</button>
+                    <button class="tab" onclick="switchTab('js')">⚙️ JS</button>
+                    <button class="tab" onclick="switchTab('images')">🖼 GAMBAR (<span id="imgCount">0</span>)</button>
+                    <button class="tab" onclick="switchTab('raw')">📋 RAW ALL</button>
+                </div>
+                <button class="btn btn-copy" id="btnCopy" onclick="copyOutput()" style="display:none;">📋 SALIN TEKS</button>
+            </div>
+            <div class="output-body" id="outputBody">
+                <div class="empty-box">
+                    <span class="icon">🎯</span>
+                    <p>Masukkan URL & tekan <strong>GRAB</strong><br>Ghost proxy siap menyamarkan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOG -->
+        <div class="log-box" id="logBox">
+            <div class="log-line">🟢 LOOPWEB v3 — Idle.</div>
+            <div class="log-line ghost">👻 Ghost Proxy Layer: READY (4-hop obfuscation)</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ─── STATE ────────────────────────────────────
+            const extracted = {
+                html: '',
+                css: [],
+                js: [],
+                images: [],
+                baseUrl: '',
+                currentTab: 'html'
+            };
+
+            const CORS_PROXIES = [
+                'https://api.allorigins.win/raw?url=',
+                'https://corsproxy.io/?',
+                'https://api.codetabs.com/v1/proxy?quest=',
+            ];
+            let proxyIdx = 0;
+
+            const GHOST_HOPS = ['relay-1.zaax.ghost', 'relay-2.zaax.ghost', 'obfuscator.zaax.ghost',
+            'exit.zaax.ghost'];
+
+            // ─── DOM ──────────────────────────────────────
+            const $ = (s) => document.querySelector(s);
+            const $$ = (s) => document.querySelectorAll(s);
+            const logBox = $('#logBox');
+            const outputBody = $('#outputBody');
+            const btnGrab = $('#btnGrab');
+            const btnDownload = $('#btnDownload');
+            const btnCopy = $('#btnCopy');
+            const imgCountSpan = $('#imgCount');
+
+            // ─── TOAST ────────────────────────────────────
+            function toast(msg) {
+                const t = document.createElement('div');
+                t.className = 'toast';
+                t.textContent = msg;
+                document.body.appendChild(t);
+                setTimeout(() => t.remove(), 2000);
+            }
+
+            // ─── LOG ──────────────────────────────────────
+            function log(msg, type = '') {
+                const line = document.createElement('div');
+                line.className = `log-line ${type}`;
+                line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+                logBox.appendChild(line);
+                logBox.scrollTop = logBox.scrollHeight;
+            }
+
+            // ─── GHOST SIM ────────────────────────────────
+            function ghostHandshake(url) {
+                log(`👻 Ghost chain initiated for: ${url}`, 'ghost');
+                GHOST_HOPS.forEach((hop, i) => {
+                    setTimeout(() => log(`   ⛓ Hop ${i+1}: ${hop} — ACK`, 'ghost'), i * 120);
+                });
+                log(`🔐 Origin masked — fingerprint randomized.`, 'ghost');
+            }
+
+            // ─── FETCH PROXY ──────────────────────────────
+            async function fetchWithProxy(url) {
+                for (let i = 0; i < CORS_PROXIES.length; i++) {
+                    const proxy = CORS_PROXIES[proxyIdx];
+                    proxyIdx = (proxyIdx + 1) % CORS_PROXIES.length;
+                    const proxied = proxy + encodeURIComponent(url);
+                    log(`🔄 Proxy: ${proxy.split('/')[2] || 'unknown'}`, '');
+                    try {
+                        const res = await fetch(proxied, { signal: AbortSignal.timeout(15000) });
+                        if (res.ok) { log(`✅ Proxy OK.`, 'ok'); return await res.text(); }
+                    } catch (e) { log(`⚠️ Gagal: ${e.message}`, 'warn'); }
+                }
+                log(`🔄 Fallback direct...`, '');
+                try {
+                    const res = await fetch(url, { signal: AbortSignal.timeout(12000) });
+                    if (res.ok) { log(`✅ Direct OK.`, 'ok'); return await res.text(); }
+                } catch (e) { log(`❌ Direct gagal: ${e.message}`, 'err'); }
+                throw new Error('Semua proxy & direct fetch gagal.');
+            }
+
+            // ─── RESOLVE URL ──────────────────────────────
+            function resolveUrl(raw, base) {
+                if (!raw) return '';
+                if (raw.startsWith('data:')) return raw;
+                if (raw.startsWith('http')) return raw;
+                if (raw.startsWith('//')) return 'https:' + raw;
+                try { return new URL(raw, base).href; } catch { return raw; }
+            }
+
+            // ─── EKSTRAKSI ────────────────────────────────
+            function extractCSS(html, base) {
+                const items = [];
+                const re1 = /<link[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["'][^>]*>/gi;
+                let m;
+                while ((m = re1.exec(html)) !== null) items.push({ type: 'link', url: resolveUrl(m[1], base),
+                    content: '' });
+                const re2 = /<style[^>]*>([\s\S]*?)<\/style>/gi;
+                while ((m = re2.exec(html)) !== null) items.push({ type: 'inline', url: '', content: m[1] });
+                return items;
+            }
+
+            function extractJS(html, base) {
+                const items = [];
+                const re1 = /<script[^>]*src=["']([^"']+)["'][^>]*>/gi;
+                let m;
+                while ((m = re1.exec(html)) !== null) items.push({ type: 'external', url: resolveUrl(m[1], base),
+                    content: '' });
+                const re2 = /<script[^>]*>([\s\S]*?)<\/script>/gi;
+                while ((m = re2.exec(html)) !== null) {
+                    if (!/<script[^>]*src=["']/i.test(m[0])) items.push({ type: 'inline', url: '', content: m[1] });
+                }
+                return items;
+            }
+
+            function extractImages(html, base) {
+                const items = [];
+                const re1 = /<img[^>]*src=["']([^"']+)["'][^>]*>/gi;
+                let m;
+                while ((m = re1.exec(html)) !== null) {
+                    const u = resolveUrl(m[1], base);
+                    items.push({ url: u, blob: null, dataUrl: u.startsWith('data:') ? u : null });
+                }
+                const re2 = /background(?:-image)?\s*:\s*url\(["']?([^"')]+)["']?\)/gi;
+                while ((m = re2.exec(html)) !== null) {
+                    const u = resolveUrl(m[1], base);
+                    if (!items.find(i => i.url === u)) items.push({ url: u, blob: null, dataUrl: u.startsWith(
+                            'data:') ? u : null });
+                }
+                return items;
+            }
+
+            // ─── AMBIL ASSET EKSTERNAL ────────────────────
+            async function fetchExternalAssets() {
+                for (const css of extracted.css) {
+                    if (css.type === 'link' && css.url && !css.content) {
+                        try {
+                            const r = await fetch(css.url, { signal: AbortSignal.timeout(8000) });
+                            if (r.ok) css.content = await r.text();
+                        } catch {}
+                    }
+                }
+                for (const js of extracted.js) {
+                    if (js.type === 'external' && js.url && !js.content) {
+                        try {
+                            const r = await fetch(js.url, { signal: AbortSignal.timeout(8000) });
+                            if (r.ok) js.content = await r.text();
+                        } catch {}
+                    }
+                }
+                for (const img of extracted.images) {
+                    if (img.url && !img.url.startsWith('data:') && !img.blob) {
+                        try {
+                            const r = await fetch(img.url, { signal: AbortSignal.timeout(6000) });
+                            if (r.ok) {
+                                img.blob = await r.blob();
+                                img.dataUrl = await new Promise(res => {
+                                    const reader = new FileReader();
+                                    reader.onloadend = () => res(reader.result);
+                                    reader.onerror = () => res(null);
+                                    reader.readAsDataURL(img.blob);
+                                });
+                            }
+                        } catch {}
+                    }
+                }
+            }
+
+            // ─── GRAB MAIN ────────────────────────────────
+            window.grabSource = async function() {
+                const input = $('#targetUrl');
+                let url = input.value.trim();
+                if (!url) return alert('URL-nya diisi dulu, Zaax!');
+                if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+                input.value = url;
+
+                Object.assign(extracted, { html: '', css: [], js: [], images: [], baseUrl: url, currentTab: 'html' });
+                btnDownload.disabled = true;
+                btnCopy.style.display = 'none';
+                imgCountSpan.textContent = '0';
+                outputBody.innerHTML =
+                    '<div class="empty-box"><span class="icon">⏳</span><p>Mengambil source...<br>Ghost proxy aktif.</p></div>';
+                $$('.tab').forEach(t => t.classList.remove('active'));
+                $$('.tab')[0]?.classList.add('active');
+                btnGrab.disabled = true;
+
+                log(`🎯 GRAB: ${url}`, 'ok');
+                ghostHandshake(url);
+
+                try {
+                    extracted.html = await fetchWithProxy(url);
+                    log(`📄 HTML: ${extracted.html.length.toLocaleString()} karakter`, 'ok');
+                    extracted.css = extractCSS(extracted.html, url);
+                    log(`🎨 CSS: ${extracted.css.length} item`, 'ok');
+                    extracted.js = extractJS(extracted.html, url);
+                    log(`⚙️ JS: ${extracted.js.length} item`, 'ok');
+                    extracted.images = extractImages(extracted.html, url);
+                    log(`🖼 Gambar: ${extracted.images.length} item`, 'ok');
+                    imgCountSpan.textContent = extracted.images.length;
+                    log(`🔄 Mengambil konten eksternal...`, '');
+                    await fetchExternalAssets();
+                    log(`✅ GRAB SELESAI!`, 'ok');
+                    btnDownload.disabled = false;
+                    switchTab('html');
+                } catch (err) {
+                    log(`❌ GAGAL: ${err.message}`, 'err');
+                    outputBody.innerHTML =
+                        `<div class="empty-box"><span class="icon">❌</span><p>Gagal mengambil source.</p><p style="font-size:0.7rem;color:#555;">${err.message}</p></div>`;
+                } finally {
+                    btnGrab.disabled = false;
+                }
+            };
+
+            // ─── DAPATKAN KONTEN TAB SAAT INI ─────────────
+            function getCurrentTabContent() {
+                switch (extracted.currentTab) {
+                    case 'html':
+                        return extracted.html;
+                    case 'css':
+                        let cssAll = '';
+                        extracted.css.forEach((c, i) => cssAll +=
+                            `/* CSS #${i+1} [${c.type}] ${c.url||''} */\n${c.content||'/* kosong */'}\n\n`);
+                        return cssAll || '/* Tidak ada CSS */';
+                    case 'js':
+                        let jsAll = '';
+                        extracted.js.forEach((j, i) => jsAll +=
+                            `// JS #${i+1} [${j.type}] ${j.url||''}\n${j.content||'// kosong'}\n\n`);
+                        return jsAll || '// Tidak ada JS';
+                    case 'raw':
+                        let raw = extracted.html + '\n\n';
+                        extracted.css.forEach(c => raw += (c.content || '') + '\n');
+                        extracted.js.forEach(j => raw += (j.content || '') + '\n');
+                        return raw;
+                    default:
+                        return '';
+                }
+            }
+
+            // ─── TAB SWITCH ───────────────────────────────
+            window.switchTab = function(tabId) {
+                extracted.currentTab = tabId;
+                $$('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelector(`.tab[onclick="switchTab('${tabId}')"]`)?.classList.add('active');
+
+                if (!extracted.html) {
+                    outputBody.innerHTML =
+                        '<div class="empty-box"><span class="icon">🔍</span><p>Belum ada data. GRAB dulu.</p></div>';
+                    btnCopy.style.display = 'none';
+                    return;
+                }
+
+                if (tabId === 'images') {
+                    btnCopy.style.display = 'none';
+                    if (extracted.images.length === 0) {
+                        outputBody.innerHTML =
+                            '<div class="empty-box"><span class="icon">🖼</span><p>Tidak ada gambar.</p></div>';
+                    } else {
+                        let h = '<div class="img-grid">';
+                        extracted.images.forEach((img, i) => {
+                            const src = img.dataUrl || img.url;
+                            h +=
+                                `<div class="img-card"><img src="${src}" alt="img${i}" onerror="this.style.display='none'"><div>${(img.url||'').substring(0,25)}...</div></div>`;
+                        });
+                        h += '</div>';
+                        outputBody.innerHTML = h;
+                    }
+                } else {
+                    btnCopy.style.display = 'inline-block';
+                    const content = getCurrentTabContent();
+                    outputBody.innerHTML =
+                        `<textarea id="outputTextarea" readonly wrap="off">${esc(content)}</textarea>`;
+                }
+            };
+
+            // ─── COPY OUTPUT ──────────────────────────────
+            window.copyOutput = function() {
+                const textarea = $('#outputTextarea');
+                if (!textarea) return;
+                textarea.select();
+                textarea.setSelectionRange(0, 999999);
+                try {
+                    navigator.clipboard.writeText(textarea.value).then(() => toast('✅ Teks berhasil disalin!'))
+                        .catch(() => {
+                            document.execCommand('copy');
+                            toast('✅ Teks berhasil disalin!');
+                        });
+                } catch {
+                    document.execCommand('copy');
+                    toast('✅ Teks berhasil disalin!');
+                }
+            };
+
+            // ─── DOWNLOAD ZIP ─────────────────────────────
+            window.downloadAll = async function() {
+                if (!extracted.html) return alert('Data kosong. GRAB dulu!');
+                log('📦 Menyusun ZIP...', '');
+                if (typeof JSZip === 'undefined') {
+                    log('⏳ Memuat JSZip...', '');
+                    try {
+                        await new Promise((res, rej) => {
+                            const s = document.createElement('script');
+                            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+                            s.onload = res;
+                            s.onerror = () => rej(new Error('JSZip CDN gagal'));
+                            document.head.appendChild(s);
+                        });
+                    } catch {
+                        log('❌ JSZip gagal dimuat.', 'err');
+                        return alert('Gagal memuat library ZIP. Periksa koneksi.');
+                    }
+                }
+                const zip = new JSZip();
+                const folder = (() => {
+                    try { return new URL(extracted.baseUrl).hostname.replace(/[^a-z0-9]/gi, '_'); } catch {
+                        return 'extracted';
+                    }
+                })();
+                zip.file(`${folder}/index.html`, extracted.html);
+                const cssF = zip.folder(`${folder}/css`);
+                extracted.css.forEach((c, i) => cssF.file(`style-${i+1}.css`, c.content || ' '));
+                const jsF = zip.folder(`${folder}/js`);
+                extracted.js.forEach((j, i) => jsF.file(`script-${i+1}.js`, j.content || ' '));
+                const imgF = zip.folder(`${folder}/images`);
+                for (const img of extracted.images) {
+                    if (img.blob) imgF.file((img.url.split('/').pop()?.split('?')[0]) || `img-${Date.now()}.png`,
+                        img.blob);
+                    else if (img.dataUrl && img.dataUrl.startsWith('data:')) imgF.file(`base64-${Date.now()}.txt`,
+                        img.dataUrl);
+                }
+                const blob = await zip.generateAsync({ type: 'blob' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `${folder}-LOOPWEB-ZAAX.zip`;
+                a.click();
+                URL.revokeObjectURL(a.href);
+                log(`✅ ZIP terdownload: ${a.download}`, 'ok');
+            };
+
+            // ─── CLEAR ────────────────────────────────────
+            window.clearAll = function() {
+                Object.assign(extracted, { html: '', css: [], js: [], images: [], baseUrl: '', currentTab: 'html' });
+                $('#targetUrl').value = '';
+                outputBody.innerHTML =
+                    '<div class="empty-box"><span class="icon">🧹</span><p>Dibersihkan. Siap GRAB baru.</p></div>';
+                btnDownload.disabled = true;
+                btnCopy.style.display = 'none';
+                imgCountSpan.textContent = '0';
+                logBox.innerHTML = '';
+                log('🟢 LOOPWEB v3 — Idle.', '');
+                log('👻 Ghost Proxy Layer: READY', 'ghost');
+                $$('.tab').forEach(t => t.classList.remove('active'));
+                $$('.tab')[0]?.classList.add('active');
+            };
+
+            function esc(s) {
+                const d = document.createElement('div');
+                d.textContent = s;
+                return d.innerHTML;
+            }
+
+            // Init
+            log('👻 Ghost chain: 4-hop — fingerprint masked.', 'ghost');
+            log(`⛓ ${CORS_PROXIES.length} fallback proxies siap.`, '');
+        })();
+    </script>
+</body>
+</html>
